@@ -32,6 +32,8 @@ namespace GUI
         private void InitializeComponent()
         {
             this.panel1 = new System.Windows.Forms.Panel();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.txtTimKiemNam = new System.Windows.Forms.TextBox();
             this.txtEmail = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
             this.txtDiaChi = new System.Windows.Forms.TextBox();
@@ -52,6 +54,9 @@ namespace GUI
             this.panel2 = new System.Windows.Forms.Panel();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.dgvNhanVien = new System.Windows.Forms.DataGridView();
+            this.label6 = new System.Windows.Forms.Label();
+            this.btnTimKiemNam = new System.Windows.Forms.Button();
+            this.btnInBaoCao = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -60,6 +65,11 @@ namespace GUI
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btnInBaoCao);
+            this.panel1.Controls.Add(this.btnTimKiemNam);
+            this.panel1.Controls.Add(this.label6);
+            this.panel1.Controls.Add(this.textBox1);
+            this.panel1.Controls.Add(this.txtTimKiemNam);
             this.panel1.Controls.Add(this.txtEmail);
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.txtDiaChi);
@@ -84,11 +94,25 @@ namespace GUI
             this.panel1.TabIndex = 0;
             this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(0, 0);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(100, 35);
+            this.textBox1.TabIndex = 16;
+            // 
+            // txtTimKiemNam
+            // 
+            this.txtTimKiemNam.Location = new System.Drawing.Point(918, 16);
+            this.txtTimKiemNam.Name = "txtTimKiemNam";
+            this.txtTimKiemNam.Size = new System.Drawing.Size(239, 35);
+            this.txtTimKiemNam.TabIndex = 15;
+            // 
             // txtEmail
             // 
             this.txtEmail.Location = new System.Drawing.Point(548, 63);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(215, 32);
+            this.txtEmail.Size = new System.Drawing.Size(215, 35);
             this.txtEmail.TabIndex = 13;
             // 
             // label4
@@ -96,7 +120,7 @@ namespace GUI
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(469, 66);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(60, 24);
+            this.label4.Size = new System.Drawing.Size(74, 29);
             this.label4.TabIndex = 11;
             this.label4.Text = "Email";
             // 
@@ -104,7 +128,7 @@ namespace GUI
             // 
             this.txtDiaChi.Location = new System.Drawing.Point(548, 16);
             this.txtDiaChi.Name = "txtDiaChi";
-            this.txtDiaChi.Size = new System.Drawing.Size(215, 32);
+            this.txtDiaChi.Size = new System.Drawing.Size(215, 35);
             this.txtDiaChi.TabIndex = 14;
             // 
             // label5
@@ -112,16 +136,16 @@ namespace GUI
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(469, 19);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(70, 24);
+            this.label5.Size = new System.Drawing.Size(86, 29);
             this.label5.TabIndex = 12;
             this.label5.Text = "Địa chỉ";
             // 
             // btnXuatDSNhanVien
             // 
             this.btnXuatDSNhanVien.AutoSize = true;
-            this.btnXuatDSNhanVien.Location = new System.Drawing.Point(725, 118);
+            this.btnXuatDSNhanVien.Location = new System.Drawing.Point(862, 118);
             this.btnXuatDSNhanVien.Name = "btnXuatDSNhanVien";
-            this.btnXuatDSNhanVien.Size = new System.Drawing.Size(249, 34);
+            this.btnXuatDSNhanVien.Size = new System.Drawing.Size(295, 39);
             this.btnXuatDSNhanVien.TabIndex = 10;
             this.btnXuatDSNhanVien.Text = "Xuất danh sách nhân viên";
             this.btnXuatDSNhanVien.UseVisualStyleBackColor = true;
@@ -130,9 +154,9 @@ namespace GUI
             // btnTimKiem
             // 
             this.btnTimKiem.AutoSize = true;
-            this.btnTimKiem.Location = new System.Drawing.Point(601, 118);
+            this.btnTimKiem.Location = new System.Drawing.Point(474, 118);
             this.btnTimKiem.Name = "btnTimKiem";
-            this.btnTimKiem.Size = new System.Drawing.Size(104, 34);
+            this.btnTimKiem.Size = new System.Drawing.Size(123, 39);
             this.btnTimKiem.TabIndex = 10;
             this.btnTimKiem.Text = "Tìm kiếm";
             this.btnTimKiem.UseVisualStyleBackColor = true;
@@ -141,9 +165,9 @@ namespace GUI
             // btnXoa
             // 
             this.btnXoa.AutoSize = true;
-            this.btnXoa.Location = new System.Drawing.Point(492, 118);
+            this.btnXoa.Location = new System.Drawing.Point(353, 118);
             this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(82, 34);
+            this.btnXoa.Size = new System.Drawing.Size(82, 39);
             this.btnXoa.TabIndex = 10;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = true;
@@ -152,9 +176,9 @@ namespace GUI
             // btnSua
             // 
             this.btnSua.AutoSize = true;
-            this.btnSua.Location = new System.Drawing.Point(383, 118);
+            this.btnSua.Location = new System.Drawing.Point(236, 118);
             this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(82, 34);
+            this.btnSua.Size = new System.Drawing.Size(82, 39);
             this.btnSua.TabIndex = 10;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = true;
@@ -163,9 +187,9 @@ namespace GUI
             // btnThem
             // 
             this.btnThem.AutoSize = true;
-            this.btnThem.Location = new System.Drawing.Point(277, 118);
+            this.btnThem.Location = new System.Drawing.Point(119, 118);
             this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(82, 34);
+            this.btnThem.Size = new System.Drawing.Size(86, 39);
             this.btnThem.TabIndex = 10;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = true;
@@ -174,9 +198,9 @@ namespace GUI
             // radKhongLuaChon
             // 
             this.radKhongLuaChon.AutoSize = true;
-            this.radKhongLuaChon.Location = new System.Drawing.Point(1045, 41);
+            this.radKhongLuaChon.Location = new System.Drawing.Point(1069, 62);
             this.radKhongLuaChon.Name = "radKhongLuaChon";
-            this.radKhongLuaChon.Size = new System.Drawing.Size(169, 28);
+            this.radKhongLuaChon.Size = new System.Drawing.Size(204, 33);
             this.radKhongLuaChon.TabIndex = 8;
             this.radKhongLuaChon.Text = "Không lựa chọn";
             this.radKhongLuaChon.UseVisualStyleBackColor = true;
@@ -184,9 +208,9 @@ namespace GUI
             // radNu
             // 
             this.radNu.AutoSize = true;
-            this.radNu.Location = new System.Drawing.Point(974, 39);
+            this.radNu.Location = new System.Drawing.Point(985, 62);
             this.radNu.Name = "radNu";
-            this.radNu.Size = new System.Drawing.Size(57, 28);
+            this.radNu.Size = new System.Drawing.Size(69, 33);
             this.radNu.TabIndex = 8;
             this.radNu.Text = "Nữ";
             this.radNu.UseVisualStyleBackColor = true;
@@ -194,9 +218,9 @@ namespace GUI
             // radNam
             // 
             this.radNam.AutoSize = true;
-            this.radNam.Location = new System.Drawing.Point(890, 41);
+            this.radNam.Location = new System.Drawing.Point(890, 62);
             this.radNam.Name = "radNam";
-            this.radNam.Size = new System.Drawing.Size(74, 28);
+            this.radNam.Size = new System.Drawing.Size(89, 33);
             this.radNam.TabIndex = 9;
             this.radNam.Text = "Nam";
             this.radNam.UseVisualStyleBackColor = true;
@@ -205,15 +229,15 @@ namespace GUI
             // 
             this.txtSoDienThoai.Location = new System.Drawing.Point(236, 63);
             this.txtSoDienThoai.Name = "txtSoDienThoai";
-            this.txtSoDienThoai.Size = new System.Drawing.Size(215, 32);
+            this.txtSoDienThoai.Size = new System.Drawing.Size(215, 35);
             this.txtSoDienThoai.TabIndex = 6;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(114, 71);
+            this.label2.Location = new System.Drawing.Point(76, 69);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(127, 24);
+            this.label2.Size = new System.Drawing.Size(154, 29);
             this.label2.TabIndex = 3;
             this.label2.Text = "Số điện thoại";
             // 
@@ -221,15 +245,15 @@ namespace GUI
             // 
             this.txtHoTen.Location = new System.Drawing.Point(236, 16);
             this.txtHoTen.Name = "txtHoTen";
-            this.txtHoTen.Size = new System.Drawing.Size(215, 32);
+            this.txtHoTen.Size = new System.Drawing.Size(215, 35);
             this.txtHoTen.TabIndex = 7;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(809, 41);
+            this.label3.Location = new System.Drawing.Point(783, 66);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(84, 24);
+            this.label3.Size = new System.Drawing.Size(101, 29);
             this.label3.TabIndex = 4;
             this.label3.Text = "Giới tính";
             // 
@@ -238,7 +262,7 @@ namespace GUI
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(114, 24);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(69, 24);
+            this.label1.Size = new System.Drawing.Size(83, 29);
             this.label1.TabIndex = 5;
             this.label1.Text = "Họ tên";
             // 
@@ -267,23 +291,52 @@ namespace GUI
             this.dgvNhanVien.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
             this.dgvNhanVien.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvNhanVien.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvNhanVien.Location = new System.Drawing.Point(3, 28);
+            this.dgvNhanVien.Location = new System.Drawing.Point(3, 31);
             this.dgvNhanVien.Name = "dgvNhanVien";
             this.dgvNhanVien.ReadOnly = true;
             this.dgvNhanVien.RowHeadersWidthSizeMode = System.Windows.Forms.DataGridViewRowHeadersWidthSizeMode.AutoSizeToAllHeaders;
             this.dgvNhanVien.RowTemplate.Height = 24;
             this.dgvNhanVien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvNhanVien.Size = new System.Drawing.Size(1369, 573);
+            this.dgvNhanVien.Size = new System.Drawing.Size(1369, 570);
             this.dgvNhanVien.TabIndex = 0;
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Location = new System.Drawing.Point(830, 22);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(64, 29);
+            this.label6.TabIndex = 17;
+            this.label6.Text = "Năm";
+            // 
+            // btnTimKiemNam
+            // 
+            this.btnTimKiemNam.Location = new System.Drawing.Point(628, 118);
+            this.btnTimKiemNam.Name = "btnTimKiemNam";
+            this.btnTimKiemNam.Size = new System.Drawing.Size(224, 39);
+            this.btnTimKiemNam.TabIndex = 18;
+            this.btnTimKiemNam.Text = "Tìm kiếm theo năm";
+            this.btnTimKiemNam.UseVisualStyleBackColor = true;
+            this.btnTimKiemNam.Click += new System.EventHandler(this.btnTimKiemNam_Click);
+            // 
+            // btnInBaoCao
+            // 
+            this.btnInBaoCao.Location = new System.Drawing.Point(1163, 118);
+            this.btnInBaoCao.Name = "btnInBaoCao";
+            this.btnInBaoCao.Size = new System.Drawing.Size(212, 39);
+            this.btnInBaoCao.TabIndex = 1;
+            this.btnInBaoCao.Text = "In Báo Cáo Năm";
+            this.btnInBaoCao.UseVisualStyleBackColor = true;
+            this.btnInBaoCao.Click += new System.EventHandler(this.btnInBaoCao_Click);
             // 
             // NhanVienGUI
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 24F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 29F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1375, 760);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Font = new System.Drawing.Font("Roboto", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Margin = new System.Windows.Forms.Padding(4, 3, 4, 3);
             this.Name = "NhanVienGUI";
             this.Text = "NhanVienGUI";
@@ -320,5 +373,10 @@ namespace GUI
         private Label label4;
         private TextBox txtDiaChi;
         private Label label5;
+        private TextBox textBox1;
+        private TextBox txtTimKiemNam;
+        private Label label6;
+        private Button btnTimKiemNam;
+        private Button btnInBaoCao;
     }
 }

@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DTO;
 
 namespace DAO
@@ -14,5 +10,8 @@ namespace DAO
         List<NhanVienDTO> getAll();
         List<NhanVienDTO> findById(int maNhanVien);
         DataTable getAllByTable();
+
+        //New
+        DataTable TimKiemThamNienTheoNam(int soNam);
     }
 }

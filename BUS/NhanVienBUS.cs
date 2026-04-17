@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using DAO;
 using DAO.impl;
 using DTO;
@@ -26,5 +22,12 @@ namespace BUS
         {
             return nhanVienDAO.getAll();
         }
+
+        // mới 
+        public DataTable TimKiemThamNien(int soNam)
+        {
+            return nhanVienDAO.TimKiemThamNienTheoNam(soNam);
+        }
+
     }
 }

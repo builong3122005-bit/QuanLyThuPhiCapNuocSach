@@ -250,6 +250,75 @@ namespace GUI
                 dgvNhanVien.DataSource = dt;
             }
         }
+
+        private void btnTimKiemNam_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // 1. Lấy dữ liệu từ TextBox và ép kiểu sang số nguyên (int)
+                int soNamCanTim = int.Parse(txtTimKiemNam.Text);
+
+                // 2. Gọi tầng BUS
+                NhanVienBUS bus = new NhanVienBUS();
+                DataTable dtKetQua = bus.TimKiemThamNien(soNamCanTim);
+
+                // THÊM DÒNG NÀY ĐỂ XÓA TRẮNG LƯỚI CŨ TRƯỚC KHI ĐỔ DỮ LIỆU MỚI VÀO
+                MessageBox.Show("SQL tìm được: " + dtKetQua.Rows.Count + " nhân viên.");
+
+                dgvNhanVien.DataSource = null;
+                // 3. Hiển thị lên lưới dữ liệu (Giả sử bảng DataGridView của em tên là dgvNhanVien)
+                dgvNhanVien.DataSource = dtKetQua;
+
+                // Báo lỗi nếu không có ai
+                if (dtKetQua.Rows.Count == 0)
+                {
+                    MessageBox.Show("Không tìm thấy nhân viên nào có thâm niên " + soNamCanTim + " năm!");
+                }
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show("Vui lòng nhập đúng định dạng số!");
+            }
+        }
+
+        private void btnInBaoCao_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // 1. Kiểm tra lưới (DataGridView) có đang chứa dữ liệu thực sự hay không
+                if (dgvNhanVien.DataSource == null)
+                {
+                    MessageBox.Show("Chưa có danh sách dữ liệu. Vui lòng bấm Tìm Kiếm trước khi in!",
+                                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return; // Dừng, không mở Form in nữa
+                }
+
+                // Lấy DataTable từ lưới
+                DataTable dtDeIn = (DataTable)dgvNhanVien.DataSource;
+
+                // 2. Kiểm tra bảng có dòng nào không (Nhỡ tìm kiếm ra 0 người)
+                if (dtDeIn.Rows.Count == 0)
+                {
+                    MessageBox.Show("Danh sách trống! Không có nhân viên nào thỏa mãn để in.",
+                                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                // 3. Mở Form chứa Crystal Report và truyền dữ liệu
+                Report.NhanVienReportcs formReport = new Report.NhanVienReportcs();
+                string filePath = Application.StartupPath + "\\CrystalReport_NhanVien.rpt";
+                formReport.InBaoCaoDanhSach(filePath, dtDeIn);
+                formReport.Show();
+            }
+            catch (Exception ex)
+            {
+                // Bắt mọi lỗi khác khi người dùng bấm nút in
+                MessageBox.Show("Không thể mở form in báo cáo do lỗi:\n" + ex.Message,
+                                "Lỗi Hệ Thống", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+
         //private void findAll()
         //{
         //    Dictionary<string, object> param = new Dictionary<string, object>();
